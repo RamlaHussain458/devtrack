@@ -3,4 +3,4 @@ dist/
 .env
 .env.*
 target/
-.DS_Store
+.DS_Store!.env.example
