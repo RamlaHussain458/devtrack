@@ -32,6 +32,10 @@ public class ProjectService {
         return ProjectResponse.from(find(id));
     }
 
+    public void requireOwned(Long id) {
+        find(id);
+    }
+
     @Transactional
     public ProjectResponse create(ProjectRequest request) {
         Project project = new Project(currentUser.id(), request.name(), request.status());
