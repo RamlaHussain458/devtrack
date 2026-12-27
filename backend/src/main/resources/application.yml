@@ -21,7 +21,7 @@ server:
 
 app:
   security:
-    jwt-secret: ${JWT_SECRET:}
+    jwt-secret: test-only-not-a-real-secret-0123456789abcdef
     jwt-ttl-minutes: 15
     refresh-ttl-days: 14
     cookie-secure: ${COOKIE_SECURE:false}
