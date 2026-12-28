@@ -30,3 +30,9 @@ jobs:
           java-version: 25
           cache: maven
       - run: mvn -B verify
+  image:
+    needs: backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t devtrack-api ./backend   
