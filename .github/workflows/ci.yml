@@ -33,6 +33,14 @@ jobs:
   image:
     needs: backend
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v5
-      - run: docker build -t devtrack-api ./backend   
+      - run: docker build -t devtrack-api ./backend
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: devtrack-api
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
